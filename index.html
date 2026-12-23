@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dream Recorder — a serene digital dream journal where people can record, save, and revisit their dreams." />
+  <title>Dream Recorder</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236d28d9'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M39 14a18 18 0 1 0 12 31.3A15 15 0 0 1 39 14Z' fill='%23fef3c7'/%3E%3Ccircle cx='44' cy='18' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='49' cy='26' r='1.5' fill='%23dbeafe'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+    <div class="starfield" id="starfield"></div>
+  </div>
+
+  <div class="page-wrapper">
+    <header class="site-header">
+      <div class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.35 15.35A8.5 8.5 0 0 1 8.65 3.65 8.5 8.5 0 1 0 20.35 15.35Z" fill="rgba(255, 255, 255, 0.2)" />
+          <path d="M17.5 3v3M16 4.5h3" />
+          <circle cx="19.5" cy="9.5" r="0.8" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <h1>Dream Recorder</h1>
+      <p class="tagline">Your dreams deserve to be remembered.</p>
+    </header>
+
+    <main class="main-content">
+      <section class="card composer-card" aria-labelledby="composer-heading">
+        <div class="card-header">
+          <h2 id="composer-heading">Capture a Dream</h2>
+          <p class="card-subtitle">Write it down while the details are still vivid.</p>
+        </div>
+
+        <form id="dream-form" class="dream-form" novalidate>
+          <div class="form-group">
+            <label for="dream-title">Dream Title</label>
+            <input
+              type="text"
+              id="dream-title"
+              name="dreamTitle"
+              placeholder="e.g., Flying over a glowing ocean"
+              maxlength="120"
+              autocomplete="off"
+              required
+            />
+            <span class="field-error" id="title-error" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="dream-description">Dream Description</label>
+              <span class="char-count" id="char-count" aria-live="polite">0 characters</span>
+            </div>
+            <textarea
+              id="dream-description"
+              name="dreamDescription"
+              rows="6"
+              placeholder="Describe the places, feelings, colors, and moments you remember..."
+              maxlength="5000"
+              required
+            ></textarea>
+            <span class="field-error" id="description-error" role="alert"></span>
+          </div>
+
+          <div class="form-actions">
+            <span class="shortcut-hint">Tip: Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to save quickly</span>
+            <button type="submit" id="save-dream-btn" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+              <span>Save Dream</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="journal-section" aria-labelledby="journal-heading">
+        <div class="journal-header">
+          <div class="journal-title-group">
+            <h2 id="journal-heading">My Dream Journal</h2>
+            <span id="dream-count" class="count-badge" aria-live="polite">0 dreams</span>
+          </div>
+
+          <div class="search-wrapper">
+            <label for="search-input" class="visually-hidden">Search dreams</label>
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search dreams by title or keyword..."
+              autocomplete="off"
+            />
+            <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="search-status" class="search-status" aria-live="polite" hidden></p>
+
+        <div id="dreams-list" class="dreams-list" aria-live="polite"></div>
+
+        <div id="empty-state" class="card empty-state" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 120 96" width="120" height="96" fill="none">
+              <circle cx="60" cy="48" r="36" fill="rgba(196, 181, 253, 0.14)" />
+              <path d="M68 20a24 24 0 1 0 16 41.7A20 20 0 0 1 68 20Z" fill="rgba(254, 243, 199, 0.92)" />
+              <path d="M36 66c0-5 4-9 9-9 1-4.5 5-8 10-8 5.5 0 10 4.5 10 10h2c3.9 0 7 3.1 7 7s-3.1 7-7 7H43c-3.9 0-7-3.1-7-7Z" fill="rgba(219, 234, 254, 0.85)" />
+              <path d="M88 26v6M85 29h6" stroke="#fde68a" stroke-width="2" stroke-linecap="round" />
+              <circle cx="30" cy="34" r="2.2" fill="#e0e7ff" />
+              <circle cx="94" cy="45" r="1.8" fill="#c4b5fd" />
+            </svg>
+          </div>
+          <h3 id="empty-title">Your dream journal is waiting</h3>
+          <p id="empty-message">
+            No dreams saved yet. Record your first dream above and start building your midnight memory collection.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Stored privately in your browser's localStorage.</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-message"></span>
+    <button type="button" id="toast-undo-btn" class="toast-undo-btn" hidden>Undo</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
